@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dawn: three directions</title>
+<style>
+  :root { --page:#0a0a0c; --text:#d8d8d8; --muted:#7a7a80; --line:#1d1d22; --pick:#FFD24A; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 32px 80px; background:var(--page); color:var(--muted);
+         font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; -webkit-font-smoothing:antialiased; }
+  h1 { margin:0 0 6px; font-size:15px; font-weight:600; color:var(--text); letter-spacing:.02em; }
+  .sub { margin:0 0 40px; max-width:70ch; }
+  .dir { margin:0 0 56px; padding-top:22px; border-top:1px solid var(--line); }
+  .dir.pick { border-top-color:#3a3320; }
+  .n { color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  h2 { margin:2px 0 4px; font-size:14px; font-weight:600; color:var(--text); letter-spacing:.01em; }
+  .pick h2 { color:var(--pick); }
+  .idea { margin:0 0 22px; max-width:76ch; color:#b8b8be; }
+  .shots { display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { margin-top:8px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  img { display:block; width:100%; max-width:720px; height:auto; border-radius:6px; }
+  .back img { max-width:520px; }
+  .verdict { margin:22px 0 0; padding:14px 16px; border-left:2px solid var(--pick); background:#111013; color:#cfcfd4; max-width:76ch; }
+  table { border-collapse:collapse; margin-top:10px; font-size:12px; }
+  td,th { text-align:left; padding:4px 18px 4px 0; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+</style>
+</head>
+<body>
+<h1>Dawn: three directions</h1>
+<p class="sub">The front at preview scale (10×, LED dots), each at golden hour and at night, rendered from the
+app's own OKLab sky and LED gamma. The back is mockbar's bitmap font at 4×, so its letterforms approximate the
+firmware's. Lit share is counted over the 1,152 front pixels.</p>
+
+<div id="list"></div>
+<p class="verdict"><strong>My recommendation: Horizon.</strong> It is the only direction where the sun's height
+means something on the panel all day (the owner's sun.dot does the same), it keeps the golden-hour palette as the
+subject rather than re-filtering it, and its floor of light is a DESIGN.md recipe rather than an invention. Lancet
+is the most characterful; Roomlight is the most literal but reads as a wash.</p>
+
+<script>
+const DIRS = [
+  {
+    key: "horizon", n: "Direction A", name: "Horizon",
+    idea: "A window with water in it: the sky, a hot line where the world ends, the sun half sunk below it and its light running down the water toward you. At night the moon takes the sun's place and the water only glimmers.",
+    why: "The horizon gives the sun somewhere to be, so its height on the screen means something all day; the reflection doubles the sun's light without doubling the sun.",
+    pick: false,
+  },
+  {
+    key: "lancet", n: "Direction B", name: "Lancet",
+    idea: "A tall church window in unlit lead: three lights, a transom and a small round light at the top. The sun burns through the round light; the panes are jewel tones, so even the sky is filtered through glass.",
+    why: "Most architectural, and the lead lines make the panel read as an object rather than a gradient, but the glass owns the colour, which works against 'the colour of the sky outside'.",
+    pick: false,
+  },
+  {
+    key: "roomlight", n: "Direction C", name: "Roomlight",
+    idea: "No disc and no line: one body of light across the whole front, thrown like a lamp on a wall, hottest where the light hangs and falling off in steps into dark corners. The sky is only the colour it throws.",
+    why: "The truest to what the app is, but it loses the sun's position, and at rest it is a soft wash, which is the one thing DESIGN.md calls a flat glowing rectangle.",
+    pick: false,
+  },
+];
+
+const root = document.getElementById("list");
+for (const d of DIRS) {
+  const sec = document.createElement("section");
+  sec.className = "dir" + (d.pick ? " pick" : "");
+  sec.innerHTML = `
+    <div class="n">${d.n}${d.pick ? " · PICK" : ""}</div>
+    <h2>${d.name}</h2>
+    <p class="idea">${d.idea}</p>
+    <div class="shots">
+      <figure><img src="directions/${d.key}-front.png" alt="${d.name}: golden hour and night, front"><figcaption>front · golden hour, night · 10×</figcaption></figure>
+      <figure class="back"><img src="directions/${d.key}-back.png" alt="${d.name}: back screen"><figcaption>back · 4×</figcaption></figure>
+    </div>`;
+  root.append(sec);
+}
+</script>
+</body>
+</html>

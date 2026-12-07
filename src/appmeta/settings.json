@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "location": {
+      "type": "geolocation",
+      "label": "Place",
+      "description": "Pick a fixed place for the sky. Auto uses the bar's network address once, then keeps it, so the app works offline.",
+      "default": { "mode": "auto", "name": "Auto" }
+    },
+    "wake_time": {
+      "type": "time",
+      "label": "Wake-up time",
+      "default": "07:00"
+    },
+    "wake_length": {
+      "type": "enum",
+      "label": "Sunrise length",
+      "default": "30",
+      "options": [
+        { "value": "15", "label": "15 minutes" },
+        { "value": "30", "label": "30 minutes" },
+        { "value": "45", "label": "45 minutes" }
+      ]
+    },
+    "birdsong": {
+      "type": "boolean",
+      "label": "Birdsong at the end",
+      "default": true
+    },
+    "weather": {
+      "type": "boolean",
+      "label": "Clouds dull the sky",
+      "default": true
+    }
+  }
+}
